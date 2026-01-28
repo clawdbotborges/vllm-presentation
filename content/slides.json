@@ -1,0 +1,245 @@
+{
+  "title": "vLLM: Fast LLM Serving for Everyone",
+  "author": "Davi",
+  "duration": "~25 minutes",
+  "slides": [
+    {
+      "id": 1,
+      "title": "vLLM",
+      "subtitle": "Fast LLM Serving for Everyone",
+      "type": "title",
+      "narration": "Welcome! Today we're going to learn about vLLM - a powerful open-source tool that makes running large language models faster and more efficient. Whether you're a developer, a data scientist, or just curious about AI, this presentation will give you everything you need to understand what vLLM is and how to start using it. Let's dive in!"
+    },
+    {
+      "id": 2,
+      "title": "The Problem",
+      "subtitle": "Why is running LLMs so hard?",
+      "type": "problem",
+      "points": [
+        "LLMs are huge - billions of parameters need lots of memory",
+        "GPU memory is expensive and limited",
+        "Traditional systems waste memory on each request",
+        "Slow response times frustrate users",
+        "Scaling to many users is challenging"
+      ],
+      "narration": "Before we talk about the solution, let's understand the problem. Large language models like GPT and Llama have billions of parameters. Running them requires expensive GPU hardware, and traditional systems often waste memory. When you have many users asking questions at once, things get slow. Each request takes up memory even when it doesn't need it. This makes AI applications expensive to run and frustrating to use. There had to be a better way."
+    },
+    {
+      "id": 3,
+      "title": "What is vLLM?",
+      "subtitle": "The solution to LLM serving",
+      "type": "content",
+      "points": [
+        "Open-source LLM serving engine",
+        "Created at UC Berkeley",
+        "Up to 24x faster than traditional methods",
+        "Easy to use - just a few lines of code",
+        "Works with models you already know"
+      ],
+      "highlight": "24x faster throughput",
+      "narration": "Enter vLLM! It's an open-source library specifically designed to serve large language models efficiently. Created by researchers at UC Berkeley, vLLM can achieve up to 24 times higher throughput compared to traditional serving methods like Hugging Face Transformers. The best part? It's incredibly easy to use. You can get started with just a few lines of code, and it works with all the popular models you already know - Llama, Mistral, GPT, and many more."
+    },
+    {
+      "id": 4,
+      "title": "The Secret Sauce",
+      "subtitle": "PagedAttention explained simply",
+      "type": "concept",
+      "analogy": {
+        "title": "Think of it like a restaurant",
+        "traditional": "Traditional: Reserve entire table for each guest, even if they only need one seat",
+        "vllm": "vLLM: Smart seating - give guests exactly the seats they need, share tables efficiently"
+      },
+      "points": [
+        "Breaks memory into small 'pages' like a book",
+        "Only uses the pages you actually need",
+        "Shares common pages between requests",
+        "No wasted memory!"
+      ],
+      "narration": "The magic behind vLLM is something called PagedAttention. Let me explain it simply. Imagine a restaurant where traditional systems reserve an entire table for each guest - even if they only need one seat. That's wasteful! vLLM is like a smart host who seats guests exactly where they need to be, sharing tables efficiently. Technically, it breaks GPU memory into small pages, like pages in a book, and only uses the ones you actually need. This means no wasted memory and much faster service for everyone."
+    },
+    {
+      "id": 5,
+      "title": "Key Features",
+      "subtitle": "What makes vLLM special",
+      "type": "features",
+      "features": [
+        {
+          "icon": "⚡",
+          "title": "Continuous Batching",
+          "desc": "Process new requests immediately, no waiting"
+        },
+        {
+          "icon": "🔌",
+          "title": "OpenAI-Compatible API",
+          "desc": "Drop-in replacement for OpenAI's API"
+        },
+        {
+          "icon": "🤗",
+          "title": "Hugging Face Integration",
+          "desc": "Use any model from Hugging Face directly"
+        },
+        {
+          "icon": "📊",
+          "title": "Multi-GPU Support",
+          "desc": "Scale across multiple GPUs easily"
+        }
+      ],
+      "narration": "vLLM comes packed with powerful features. First, continuous batching - instead of waiting to collect requests into batches, vLLM processes new requests immediately as they come in. Second, it provides an OpenAI-compatible API, meaning if you're already using OpenAI's API, you can switch to vLLM with minimal code changes. Third, it integrates perfectly with Hugging Face, so you can use any model from their huge library. And fourth, when you need more power, it can scale across multiple GPUs automatically."
+    },
+    {
+      "id": 6,
+      "title": "Supported Models",
+      "subtitle": "Works with all your favorites",
+      "type": "models",
+      "models": [
+        { "name": "Llama 2 & 3", "org": "Meta" },
+        { "name": "Mistral & Mixtral", "org": "Mistral AI" },
+        { "name": "Qwen", "org": "Alibaba" },
+        { "name": "Gemma", "org": "Google" },
+        { "name": "Phi", "org": "Microsoft" },
+        { "name": "DeepSeek", "org": "DeepSeek" }
+      ],
+      "note": "Plus hundreds more from Hugging Face!",
+      "narration": "vLLM supports a huge variety of models. All the Llama models from Meta, Mistral and Mixtral, Alibaba's Qwen, Google's Gemma, Microsoft's Phi, DeepSeek, and hundreds more. Basically, if it's a popular open-source language model, vLLM probably supports it. And if a model is available on Hugging Face, you can usually just plug it right in."
+    },
+    {
+      "id": 7,
+      "title": "Performance",
+      "subtitle": "The numbers speak for themselves",
+      "type": "benchmark",
+      "comparisons": [
+        { "label": "vLLM", "value": 100, "time": "3.4 sec" },
+        { "label": "HuggingFace", "value": 26, "time": "12.9 sec" }
+      ],
+      "metrics": [
+        "2-3x higher throughput vs DeepSpeed",
+        "Up to 24x faster than vanilla Transformers",
+        "Near-linear scaling across GPUs"
+      ],
+      "narration": "Let's talk numbers. In benchmarks, vLLM processed a batch of 32 prompts in just 3.4 seconds, while Hugging Face took almost 13 seconds - that's nearly 4 times faster! Compared to DeepSpeed, vLLM achieves 2 to 3 times higher throughput. And the original research showed up to 24 times improvement over vanilla Transformers. When you scale to multiple GPUs, performance scales almost linearly. These aren't small improvements - this is a game changer."
+    },
+    {
+      "id": 8,
+      "title": "Getting Started",
+      "subtitle": "Installation in 60 seconds",
+      "type": "code",
+      "steps": [
+        {
+          "title": "1. Install vLLM",
+          "code": "pip install vllm",
+          "note": "That's it! One command."
+        },
+        {
+          "title": "2. Requirements",
+          "items": ["Python 3.8+", "NVIDIA GPU (recommended)", "CUDA 11.8+"]
+        }
+      ],
+      "narration": "Ready to try vLLM? Getting started is surprisingly simple. All you need is one command: pip install vllm. That's it! Of course, you'll need Python 3.8 or newer, and for best performance, an NVIDIA GPU with CUDA. But that single pip command installs everything you need to start serving LLMs at lightning speed."
+    },
+    {
+      "id": 9,
+      "title": "Your First vLLM Code",
+      "subtitle": "Offline inference example",
+      "type": "code",
+      "code": "from vllm import LLM, SamplingParams\n\n# Load a model\nllm = LLM(model=\"meta-llama/Llama-2-7b-hf\")\n\n# Set generation parameters\nparams = SamplingParams(temperature=0.8, max_tokens=100)\n\n# Generate!\noutputs = llm.generate([\"Hello, how are you?\"], params)\nprint(outputs[0].outputs[0].text)",
+      "narration": "Here's your first vLLM code. We import LLM and SamplingParams from vllm. Then we load a model - in this case, Llama 2 with 7 billion parameters. We set some generation parameters like temperature and max tokens. And then we simply call generate with our prompt. That's all it takes! The model loads, processes your request efficiently using PagedAttention, and returns the generated text."
+    },
+    {
+      "id": 10,
+      "title": "Running the API Server",
+      "subtitle": "OpenAI-compatible endpoint",
+      "type": "code",
+      "steps": [
+        {
+          "title": "Start the server",
+          "code": "python -m vllm.entrypoints.openai.api_server \\\n    --model meta-llama/Llama-2-7b-hf",
+          "note": "Server runs at http://localhost:8000"
+        },
+        {
+          "title": "Use with OpenAI SDK",
+          "code": "import openai\nclient = openai.OpenAI(\n    base_url=\"http://localhost:8000/v1\",\n    api_key=\"not-needed\"\n)\nresponse = client.chat.completions.create(\n    model=\"meta-llama/Llama-2-7b-hf\",\n    messages=[{\"role\": \"user\", \"content\": \"Hi!\"}]\n)"
+        }
+      ],
+      "narration": "Want to run vLLM as an API server? Easy! Just run this command and vLLM starts a server on port 8000. The magical part? It's fully compatible with OpenAI's API format. That means you can use the official OpenAI Python SDK, just point it to your local server instead of OpenAI's servers. Your existing code works with minimal changes. This makes it super easy to switch from OpenAI to running your own models."
+    },
+    {
+      "id": 11,
+      "title": "Use Cases",
+      "subtitle": "Where vLLM shines",
+      "type": "usecases",
+      "cases": [
+        {
+          "icon": "💬",
+          "title": "Chatbots",
+          "desc": "Fast responses for many users"
+        },
+        {
+          "icon": "💻",
+          "title": "Coding Assistants",
+          "desc": "Low latency code completion"
+        },
+        {
+          "icon": "📄",
+          "title": "Document Processing",
+          "desc": "Summarize and analyze at scale"
+        },
+        {
+          "icon": "🏢",
+          "title": "Enterprise AI",
+          "desc": "Private, cost-effective LLM hosting"
+        }
+      ],
+      "narration": "Where does vLLM shine? Chatbots and virtual assistants that need to handle many users with fast responses. Coding assistants where low latency is critical. Document processing at scale - summarizing hundreds of documents quickly. And enterprise AI deployments where you want to run your own models privately and cost-effectively. Anywhere you need to serve an LLM to multiple users efficiently, vLLM is a great choice."
+    },
+    {
+      "id": 12,
+      "title": "Tips for Production",
+      "subtitle": "Best practices",
+      "type": "tips",
+      "tips": [
+        "Start with a smaller model to test your setup",
+        "Use quantization (AWQ, GPTQ) to reduce memory",
+        "Enable tensor parallelism for large models",
+        "Monitor GPU memory usage",
+        "Use Docker for reproducible deployments"
+      ],
+      "narration": "Some tips for production use. Start with a smaller model to test your setup before going big. Use quantization formats like AWQ or GPTQ to reduce memory usage without losing much quality. For very large models, enable tensor parallelism to spread the model across multiple GPUs. Always monitor your GPU memory usage. And consider using Docker for consistent, reproducible deployments. These practices will help you run vLLM smoothly in production."
+    },
+    {
+      "id": 13,
+      "title": "Resources",
+      "subtitle": "Learn more",
+      "type": "resources",
+      "links": [
+        { "title": "Official Website", "url": "https://vllm.ai" },
+        { "title": "Documentation", "url": "https://docs.vllm.ai" },
+        { "title": "GitHub", "url": "https://github.com/vllm-project/vllm" },
+        { "title": "Discord Community", "url": "vllm.ai (link on site)" }
+      ],
+      "narration": "Want to learn more? Here are the key resources. The official website at vllm.ai has quick start guides and an overview. The documentation at docs.vllm.ai has detailed guides for every feature. The GitHub repository is where all the development happens and where you can report issues or contribute. And there's an active community on Discord where you can ask questions and get help from other users and the maintainers."
+    },
+    {
+      "id": 14,
+      "title": "Summary",
+      "subtitle": "What we learned",
+      "type": "summary",
+      "points": [
+        "vLLM makes LLM serving fast and efficient",
+        "PagedAttention is the key innovation",
+        "Easy to install: pip install vllm",
+        "OpenAI-compatible API for easy integration",
+        "Supports all popular open-source models"
+      ],
+      "cta": "Try it today: pip install vllm",
+      "narration": "Let's recap what we learned today. vLLM is a powerful open-source tool that makes serving large language models fast and memory-efficient. The secret is PagedAttention, which manages memory intelligently. Getting started is as simple as pip install vllm. It provides an OpenAI-compatible API so integration is easy. And it supports all the popular open-source models you might want to use. So what are you waiting for? Give it a try!"
+    },
+    {
+      "id": 15,
+      "title": "Thank You!",
+      "subtitle": "Questions?",
+      "type": "end",
+      "contact": "Built with ❤️ using vLLM knowledge",
+      "narration": "Thank you so much for watching this presentation about vLLM! I hope you found it helpful and that you're excited to try vLLM for yourself. If you have any questions, the documentation and community are great resources. Happy serving!"
+    }
+  ]
+}
